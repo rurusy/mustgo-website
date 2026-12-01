@@ -59,7 +59,7 @@ export function About() {
         <p className="text-gray-600 text-base lg:text-lg leading-[1.8]">
           <span className="block mb-2 sm:mb-0">
             <BrandText />는 국내 기업의 해외 출장과, 해외 VIP의 한국 방문을
-            <br className="hidden sm:inline" /> 동시에 책임지는 기업 전문 여행사입니다.
+            <br className="hidden sm:inline" /> 동시에 책임지는 기업전문여행사입니다.
           </span>
           <span className="block">
             항공권 발권부터 호텔, 인센티브·단체여행, 의전, Inbound Tour까지

@@ -2,6 +2,37 @@ import { Link } from 'react-router-dom'
 import { BrandText } from '../ui'
 import { BUSINESS } from '../../data/business'
 import { NOTICE_PATH } from './PrivacyIncidentBanner'
+import { GROUP_TRAVEL_PATH } from '../../data/groupTravel'
+
+// 주요 서비스 — 네이버 키워드 광고 단어 중 본문 카드 태그(Corporate·Inbound)에 못 들어간 것(2026-12-01).
+// 광고 대행사: 광고 단어가 홈페이지에 없으면 노출이 안 된다 → 붙여 쓴 형태 그대로 둔다.
+// 한국어 페이지(홈·/group-travel/·/btms/·관광지)에 모두 붙는 푸터라 어느 광고 연결 주소에서도 보인다.
+// 사이트에 근거 없는 서비스(렌터카·라운지·출장 보험·컨설팅)는 넣지 않았다 — 하지 않는 서비스를 더하지 말 것.
+const SERVICE_INDEX = [
+  {
+    label: '기업출장',
+    to: '/#corporate',
+    items: [
+      '기업해외출장', '법인해외출장', '법인출장대행', '비즈니스출장', '비즈니스여행', '해외출장여행', '해외출장준비',
+      '출장여행사', '법인여행사', '해외출장항공권', '출장항공권예매', '기업항공권대행', '비즈니스항공권', '항공예약',
+    ],
+  },
+  {
+    label: '전시회·바이어',
+    to: '/#corporate',
+    items: ['해외전시회참가', '전시회출장대행', '해외컨퍼런스출장', '무역출장대행', '해외바이어미팅'],
+  },
+  {
+    label: '단체·인센티브',
+    to: GROUP_TRAVEL_PATH,
+    items: ['기업단체여행', '기업인센티브여행', '기업맞춤여행', '기업체맞춤여행', '법인단체출장', '해외연수대행', '단체항공권', '해외골프단체여행'],
+  },
+  {
+    label: '방한 VIP',
+    to: '/#inbound',
+    items: ['인바운드여행사', '인바운드투어', '글로벌VIP투어', '비즈니스인바운드', '외국인출장지원'],
+  },
+]
 
 export function Footer() {
   return (
@@ -73,6 +104,30 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        {/*
+          단어마다 끊기지 않게(whitespace-nowrap) 따로 두고 가운뎃점 없이 간격으로만 나눈다 — 한 줄 문자열로
+          이으면 폰에서 '비즈/니스여행'처럼 단어 중간이 갈리고, 가운뎃점이 줄 맨 앞에 남았다.
+        */}
+        <nav aria-label="주요 서비스" className="mt-10 pt-6 border-t border-white/10 space-y-3 sm:space-y-1.5 text-xs leading-relaxed">
+          {SERVICE_INDEX.map((row) => (
+            <div key={row.label} className="sm:flex sm:gap-4">
+              <Link
+                to={row.to}
+                className="block mb-1 sm:mb-0 sm:w-24 sm:shrink-0 font-semibold text-gray-400 hover:text-amber-500 transition-colors"
+              >
+                {row.label}
+              </Link>
+              <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-gray-500">
+                {row.items.map((item) => (
+                  <li key={item} className="whitespace-nowrap">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
     </footer>
   )

@@ -33,24 +33,32 @@ const audiences = [
   },
 ]
 
+// title·tags — 영문 eyebrow 만으로는 한국어 검색어가 페이지에 없어서(2026-12-01 키워드 광고)
+//   한국어 이름과 광고 단어 태그를 더했다. 나머지 방한 키워드는 Footer '주요 서비스'에 있다.
 const services = [
   {
     image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200',
     alt: 'Black executive sedan — VIP protocol vehicle',
     eyebrow: 'VIP Concierge',
+    title: 'VIP 의전',
     description: '공항 영접, 프리미엄 차량, 통역, 일정 매니지먼트',
+    tags: ['VIP컨시어지', '공항픽업서비스', '외국인의전서비스'],
   },
   {
     image: 'https://images.unsplash.com/photo-1577415124269-fc1140a69e91?auto=format&fit=crop&q=80&w=1200',
     alt: 'Executives in a glass-walled boardroom — premium business meeting',
     eyebrow: 'Business Program',
+    title: '비즈니스 프로그램',
     description: 'B2B 미팅, 산업 시찰, 정부 방문, MOU 운영',
+    tags: ['외국인비즈니스투어', '해외바이어초청', '외국바이어투어'],
   },
   {
     image: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&q=80&w=1200',
     alt: 'Gyeongbokgung Palace, Seoul',
     eyebrow: 'Cultural Tour',
+    title: '문화 체험',
     description: '한국의 멋과 맛을 함께 즐기는 K-컬처 체험',
+    tags: ['방한VIP투어', '외국인한국여행지원'],
   },
 ]
 

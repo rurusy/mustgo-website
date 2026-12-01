@@ -308,7 +308,7 @@ export default function StyleguidePage() {
             <div className="bg-ink-800 rounded-lg p-8">
               <div className="grid md:grid-cols-2 gap-6">
                 <ServiceCard title='"최적의 항공권"' description="GDS, 기업 특가, 비즈니스/퍼스트 컨설팅" />
-                <ServiceCard title='"24/7 비상 대응"' description="긴급 변경, 위기 대응, 비상 콜센터" />
+                <ServiceCard title='"24/7 비상 대응"' description="긴급 변경, 위기 대응, 비상 콜센터" tags={['해외출장대행', '임원출장대행']} />
               </div>
             </div>
 
@@ -325,7 +325,9 @@ export default function StyleguidePage() {
                 image="https://images.unsplash.com/photo-1549174122-8353e1a66a36?auto=format&fit=crop&q=80"
                 alt="VIP Concierge"
                 eyebrow="S1. VIP Concierge"
+                title="title·tags 있는 카드"
                 description="공항 영접, 프리미엄 차량, 통역, 일정 매니지먼트"
+                tags={['VIP컨시어지', '공항픽업서비스']}
               />
               <ImageCard
                 image="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80"

@@ -5,6 +5,10 @@ import { ProcessSteps } from '../marketing/ProcessSteps'
 import { ScreenshotFrame } from '../marketing/ScreenshotFrame'
 import { BTMS, BTMS_HERO_SHOT, BTMS_HOME, BTMS_LAUNCH, BTMS_PATH } from '../../data/btms'
 
+// tags — 키워드 광고 단어(네이버 검색광고, 2026-12-01 '키워드 목록 20261130').
+//   광고 대행사: 광고 단어가 홈페이지에 없어 노출이 안 된다 → 붙여 쓴 형태 그대로 카드 태그로 둔다.
+//   사이트에 근거 없는 서비스(렌터카·라운지·출장 보험·컨설팅)는 넣지 않았다. 여기 못 들어간 단어는
+//   Footer 의 '주요 서비스'에 있다. 하지 않는 서비스를 태그로 더하지 말 것.
 const services = [
   {
     title: (
@@ -15,9 +19,14 @@ const services = [
       </>
     ),
     description: '전 세계 GDS, 기업 특가, 비즈니스·퍼스트석 컨설팅',
+    tags: ['출장항공발권', '법인항공권구매', '비즈니스클래스예약', '퍼스트클래스출장'],
     accent: 'blue',
   },
-  { title: '도착 후의 모든 것까지', description: '호텔 기업 요금, 의전 차량, 비자, 단체 보험' },
+  {
+    title: '도착 후의 모든 것까지',
+    description: '호텔 기업 요금, 의전 차량, 비자, 단체 보험',
+    tags: ['출장호텔예약', '기업호텔예약대행', '해외호텔법인예약', '출장비자대행'],
+  },
   {
     title: (
       <>
@@ -27,6 +36,7 @@ const services = [
       </>
     ),
     description: '부서·노선·개인별 비용 자동 분석, 절감안 도출',
+    tags: ['기업출장관리', '기업여행관리'],
     accent: 'blue',
   },
   {
@@ -38,6 +48,7 @@ const services = [
       </>
     ),
     description: '긴급 변경, 위기 대응, 24시간 비상 콜센터',
+    tags: ['해외출장대행', '기업출장대행', '임원출장대행'],
   },
 ]
 
