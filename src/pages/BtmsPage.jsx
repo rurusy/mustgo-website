@@ -267,7 +267,7 @@ export default function BtmsPage() {
           </Fade>
         </Section>
       </main>
-      <Footer />
+      <Footer serviceIndex />
     </>
   )
 }

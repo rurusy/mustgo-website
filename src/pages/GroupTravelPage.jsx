@@ -245,7 +245,7 @@ export default function GroupTravelPage() {
           </Fade>
         </Section>
       </main>
-      <Footer />
+      <Footer serviceIndex />
     </>
   )
 }

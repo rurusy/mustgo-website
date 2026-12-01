@@ -6,7 +6,9 @@ import { GROUP_TRAVEL_PATH } from '../../data/groupTravel'
 
 // 주요 서비스 — 네이버 키워드 광고 단어 중 본문 카드 태그(Corporate·Inbound)에 못 들어간 것(2026-12-01).
 // 광고 대행사: 광고 단어가 홈페이지에 없으면 노출이 안 된다 → 붙여 쓴 형태 그대로 둔다.
-// 한국어 페이지(홈·/group-travel/·/btms/·관광지)에 모두 붙는 푸터라 어느 광고 연결 주소에서도 보인다.
+// 광고가 연결되는 페이지(홈·/group-travel/·/btms/)에서만 serviceIndex 로 켠다(2026-12-01). 관광지·도시
+// 페이지 150여 곳은 검색 유입용이라, 거기까지 키워드 목록을 붙이면 구글·네이버가 '키워드 나열'로 볼 때
+// 사이트 전체로 번질 위험이 커진다. 관광지 페이지에서 켜지 말 것.
 // 사이트에 근거 없는 서비스(렌터카·라운지·출장 보험·컨설팅)는 넣지 않았다 — 하지 않는 서비스를 더하지 말 것.
 const SERVICE_INDEX = [
   {
@@ -34,7 +36,7 @@ const SERVICE_INDEX = [
   },
 ]
 
-export function Footer() {
+export function Footer({ serviceIndex = false }) {
   return (
     <footer className="bg-ink-900 pt-16 pb-8 border-t border-white/10">
       <div className="max-w-layout mx-auto px-6 lg:px-12">
@@ -109,25 +111,27 @@ export function Footer() {
           단어마다 끊기지 않게(whitespace-nowrap) 따로 두고 가운뎃점 없이 간격으로만 나눈다 — 한 줄 문자열로
           이으면 폰에서 '비즈/니스여행'처럼 단어 중간이 갈리고, 가운뎃점이 줄 맨 앞에 남았다.
         */}
-        <section aria-label="주요 서비스" className="mt-10 pt-6 border-t border-white/10 space-y-3 sm:space-y-1.5 text-xs leading-relaxed">
-          {SERVICE_INDEX.map((row) => (
-            <div key={row.label} className="sm:flex sm:gap-4">
-              <Link
-                to={row.to}
-                className="block mb-1 sm:mb-0 sm:w-24 sm:shrink-0 font-semibold text-gray-400 hover:text-amber-500 transition-colors"
-              >
-                {row.label}
-              </Link>
-              <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-gray-500">
-                {row.items.map((item) => (
-                  <li key={item} className="whitespace-nowrap">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
+        {serviceIndex && (
+          <section aria-label="주요 서비스" className="mt-10 pt-6 border-t border-white/10 space-y-3 sm:space-y-1.5 text-xs leading-relaxed">
+            {SERVICE_INDEX.map((row) => (
+              <div key={row.label} className="sm:flex sm:gap-4">
+                <Link
+                  to={row.to}
+                  className="block mb-1 sm:mb-0 sm:w-24 sm:shrink-0 font-semibold text-gray-400 hover:text-amber-500 transition-colors"
+                >
+                  {row.label}
+                </Link>
+                <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-gray-500">
+                  {row.items.map((item) => (
+                    <li key={item} className="whitespace-nowrap">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
     </footer>
   )

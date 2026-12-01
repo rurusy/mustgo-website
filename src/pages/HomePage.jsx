@@ -35,7 +35,7 @@ export default function HomePage() {
         <Inbound />
         <Contact />
       </main>
-      <Footer />
+      <Footer serviceIndex />
       <FloatingCTA />
       <HolidayNotice />
     </>
