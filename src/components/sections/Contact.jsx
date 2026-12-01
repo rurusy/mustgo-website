@@ -284,6 +284,11 @@ export function Contact({ lang = 'ko' }) {
     [lang],
   )
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
+  // 홈은 빌드 때 HTML 로 미리 그려지므로(scripts/prerender.mjs) 이 폼이 JS 가 뜨기 전에도 보인다.
+  // 그때 제출하면 브라우저 기본 동작으로 이름·전화·이메일이 GET 주소(?name=…)에 실려 나가고 문의는
+  // 사라진다. 그래서 React 가 붙기 전에는 제출 버튼을 꺼 둔다 — 기본 버튼이 꺼져 있으면 Enter 제출도 막힌다.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const [errorMsg, setErrorMsg] = useState('')
   // 다른 페이지에서 홈 문의 폼으로 넘어올 때는(예: /group-travel/ 의 견적 버튼) Contact 가
   // 아직 없어서 prefill 이벤트를 받을 수 없다. 그래서 링크가 라우터 state 로 유형을 실어
@@ -462,7 +467,7 @@ export function Contact({ lang = 'ko' }) {
                 </p>
               )}
 
-              <Button type="submit" className="w-full" disabled={status === 'submitting'}>
+              <Button type="submit" className="w-full" disabled={!mounted || status === 'submitting'}>
                 {status === 'submitting' ? t.submitting : t.submit}
               </Button>
             </form>

@@ -25,7 +25,7 @@ const SERVICE_INDEX = [
   {
     label: '단체·인센티브',
     to: GROUP_TRAVEL_PATH,
-    items: ['기업단체여행', '기업인센티브여행', '기업맞춤여행', '기업체맞춤여행', '법인단체출장', '해외연수대행', '단체항공권', '해외골프단체여행'],
+    items: ['기업단체여행', '기업인센티브여행', '기업맞춤여행', '기업체맞춤여행', '법인단체출장', '해외연수대행', '단체항공권', '해외골프여행', '해외골프단체여행'],
   },
   {
     label: '방한 VIP',
@@ -109,7 +109,7 @@ export function Footer() {
           단어마다 끊기지 않게(whitespace-nowrap) 따로 두고 가운뎃점 없이 간격으로만 나눈다 — 한 줄 문자열로
           이으면 폰에서 '비즈/니스여행'처럼 단어 중간이 갈리고, 가운뎃점이 줄 맨 앞에 남았다.
         */}
-        <nav aria-label="주요 서비스" className="mt-10 pt-6 border-t border-white/10 space-y-3 sm:space-y-1.5 text-xs leading-relaxed">
+        <section aria-label="주요 서비스" className="mt-10 pt-6 border-t border-white/10 space-y-3 sm:space-y-1.5 text-xs leading-relaxed">
           {SERVICE_INDEX.map((row) => (
             <div key={row.label} className="sm:flex sm:gap-4">
               <Link
@@ -127,7 +127,7 @@ export function Footer() {
               </ul>
             </div>
           ))}
-        </nav>
+        </section>
       </div>
     </footer>
   )

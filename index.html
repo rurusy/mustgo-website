@@ -82,7 +82,8 @@
       third-party request on the critical path and trips the diagnostic's
       "렌더 차단 리소스" warning. The families already use `display=swap`, so the
       swap-in is the same FOUT either way. No <noscript> fallback on purpose —
-      this is a React SPA, so a JS-less client renders nothing to style anyway.
+      a JS-less client (only the prerendered pages show it any body) falls back
+      to system fonts, which is fine for a crawler.
     -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   </head>

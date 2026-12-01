@@ -1,4 +1,4 @@
-// Post-build step: 관광지·도시 라우트를 정적 HTML 로 떠낸다.
+// Post-build step: 관광지·도시 라우트와 홈(/)을 정적 HTML 로 떠낸다(홈은 파일 끝 참고).
 //
 // Why: 이 사이트는 SPA 라서 HTML 에는 <div id="root"> 밖에 없다. 홈(/)과 /en 은
 // index.html / gen-en-html.mjs 가 <head> 를 직접 챙겨주지만, 본문은 여전히 JS 가
@@ -14,7 +14,7 @@
 // 쓰지 않으면 그 환경 의존이 사라진다 — 지금 방식은 Node 와 React 만 있으면 된다.
 //
 // 산출물은 dist/<route>/index.html 이고, Vercel 은 SPA rewrite 보다 실제 파일을
-// 먼저 서빙하므로(vercel.json 의 /(.*) → /index.html 보다 우선) 크롤러는 이 HTML 을
+// 먼저 서빙하므로(vercel.json 의 /(.*) → /app-shell.html 보다 우선) 크롤러는 이 HTML 을
 // 받는다. 브라우저는 같은 HTML 에 들어 있는 /assets/*.js 로 그대로 앱이 된다.
 //
 // 알아둘 점:
@@ -44,8 +44,9 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js')
 
-// 이 두 파일은 index.html 과 gen-en-html.mjs 가 관리한다. 프리렌더가 덮어쓰면
-// 네이버 진단용으로 한 줄로 유지한 <head> 와 영어 OG 가 날아간다.
+// 이 두 파일은 index.html 과 gen-en-html.mjs 가 관리한다. 라우트 루프가 덮어쓰면
+// 네이버 진단용으로 한 줄로 유지한 <head> 와 영어 OG 가 날아간다. (홈 본문은 루프 뒤에서
+// 머리말을 그대로 둔 채 <div id="root"> 만 채운다.)
 const PROTECTED = ['index.html', path.join('en', 'index.html')]
 
 const exists = async (p) => {
@@ -189,5 +190,36 @@ for (const route of routes) {
     `  ${route.path} → ${rel.replace(/\\/g, '/')} (${(withBody.length / 1024).toFixed(0)} KB)`,
   )
 }
+
+// ── 홈(/) ──────────────────────────────────────────────────────────────────────
+// 홈 본문도 HTML 에 넣는다(2026-12-01). 전에는 홈만 <div id="root"></div> 가 비어 있어서, JS 를
+// 실행하지 않는 네이버 광고 검수·크롤러에게 홈은 "키워드가 하나도 없는 페이지"였다.
+//
+// 머리말은 건드리지 않는다 — index.html 이 네이버 진단용으로 한 줄씩 관리하는 그대로다.
+// 본문만 <div id="root"> 안에 넣는다.
+//
+// 단, dist/index.html 은 vercel.json 의 SPA 대체 경로이기도 했다(/privacy, /admin 등 파일이 없는
+// 모든 주소가 이 파일을 받는다). 거기에 홈 본문이 들어가면 그 주소들이 JS 가 돌기 전까지 홈 내용을
+// 보이고, 크롤러에게도 홈 글로 읽힌다. 그래서 본문을 넣기 전의 빈 껍데기를 app-shell.html 로
+// 따로 남기고, vercel.json 의 대체 경로를 그쪽으로 돌렸다. 둘은 머리말까지 같은 파일이다.
+const shell = path.join(dist, 'app-shell.html')
+await writeFile(shell, template, 'utf8')
+
+// 첫 화면(Hero)은 고정 헤더 높이(--header-h)만큼 위를 비운다. 그 값은 Header 가 JS 로 재므로,
+// JS 가 돌기 전 미리 그린 화면은 기본값(5rem)으로 그려졌다가 React 가 뜨는 순간 글이 20px쯤 툭
+// 내려갔다(공지 띠까지 121px). 본문 바로 뒤에서 헤더를 한 번 재어 미리 맞춰 둔다 — 이 지점에선
+// 헤더 마크업이 이미 파싱돼 있어 잴 수 있다.
+const HEADER_H =
+  "<script>(function(){var h=document.getElementById('main-header');" +
+  "if(h)document.documentElement.style.setProperty('--header-h',h.offsetHeight+'px')})()</script>"
+
+const homeMarkup = render('/')
+const home = template.replace('<div id="root"></div>', `<div id="root">${homeMarkup}</div>${HEADER_H}`)
+if (home === template) {
+  throw new Error('prerender: 홈 본문을 넣을 <div id="root"></div> 를 찾지 못했습니다.')
+}
+await writeFile(indexHtml, home, 'utf8')
+written += 1
+console.log(`  / → index.html (${(home.length / 1024).toFixed(0)} KB, 머리말 그대로) + app-shell.html (SPA 대체 경로)`)
 
 console.log(`✓ Prerendered ${written} route(s) to static HTML`)

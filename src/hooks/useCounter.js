@@ -9,7 +9,9 @@ const commaFormatter =
     : null
 
 export function useCounter({ target, duration = 2000, active = true, format = 'plain' }) {
-  const [value, setValue] = useState(0)
+  // 서버 렌더(빌드 때 홈 HTML 을 미리 그릴 때)에는 최종값을 둔다 — 0 으로 두면 JS 를 안 돌리는
+  // 크롤러와 JS 가 뜨기 전 화면에 "0+ 누적 기업 출장 건수"가 찍힌다. 브라우저에서는 0 부터 센다.
+  const [value, setValue] = useState(() => (typeof window === 'undefined' ? target : 0))
 
   useEffect(() => {
     if (!active) return

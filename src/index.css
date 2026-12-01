@@ -38,6 +38,13 @@
     opacity: 1;
     transform: translateY(0);
   }
+  /* 미리 그린 페이지에서 React 가 새로 그리는 순간의 깜빡임 방지 — src/main.jsx 의
+     ReleasePrerender 가 화면 안 요소에 is-visible 을 붙인 뒤 이 클래스를 뗀다. */
+  .ds-prerendered .ds-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 
   /* Hero cinematic crossfade layer.
      32s cycle, 4 images at 8s steps. Each layer overlaps its neighbours by ~1.3s
