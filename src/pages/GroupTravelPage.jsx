@@ -94,7 +94,7 @@ export default function GroupTravelPage() {
               {/* 한 문장에 한 줄. 폰에서는 문장이 접히므로 문장 사이를 살짝 띄운다. */}
               <p className="text-base lg:text-lg text-gray-600 leading-[1.8]">
                 {GROUP_TRAVEL.intro.map((sentence) => (
-                  <span key={sentence} className="block mb-2 last:mb-0 sm:mb-0">
+                  <span key={sentence} className="block mb-2 last:mb-0 sm:mb-0 text-balance">
                     {sentence}
                   </span>
                 ))}
@@ -112,8 +112,8 @@ export default function GroupTravelPage() {
             <Fade delay={0.1} className="order-last lg:order-none lg:col-start-2 lg:row-start-1">
               <Card>
                 <h2 className="text-lg font-bold text-gray-900 mb-3">견적 문의</h2>
-                <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                  인원과 목적만 알려 주시면, 전담 직원이 일정안과 견적을 준비합니다.
+                <p className="text-sm text-gray-600 leading-relaxed mb-6 text-balance">
+                  인원과 목적만 알려 주시면, 담당&nbsp;직원이 일정안과 견적을 준비합니다.
                 </p>
                 <Button as={Link} {...QUOTE_LINK} className="w-full">
                   단체여행 견적 문의하기
@@ -209,7 +209,7 @@ export default function GroupTravelPage() {
               {GROUP_SUPPORT.map((item) => (
                 <Card key={item.name}>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{item.name}</h3>
-                  <p className="text-[15px] text-gray-600 leading-relaxed">{item.detail}</p>
+                  <p className="text-[15px] text-gray-600 leading-relaxed [text-wrap:pretty]">{item.detail}</p>
                 </Card>
               ))}
             </div>
@@ -223,7 +223,7 @@ export default function GroupTravelPage() {
               {GROUP_FAQ.map((f) => (
                 <div key={f.q} className="py-6">
                   <dt className="text-base lg:text-lg font-bold text-gray-900 mb-2">{f.q}</dt>
-                  <dd className="text-[15px] text-gray-600 leading-relaxed">{f.a}</dd>
+                  <dd className="text-[15px] text-gray-600 leading-relaxed [text-wrap:pretty]">{f.a}</dd>
                 </div>
               ))}
             </dl>
@@ -235,8 +235,8 @@ export default function GroupTravelPage() {
             <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-white mb-4">
               인원과 목적만 알려 주세요
             </h2>
-            <p className="text-gray-300 leading-[1.8] mb-8">
-              영업일 기준 1일 이내에 전담 직원이 연락드리고,
+            <p className="text-gray-300 leading-[1.8] mb-8 [text-wrap:pretty]">
+              영업일 기준 1일 이내에 담당&nbsp;직원이 연락드리고,
               <br className="hidden sm:inline" /> 상담 내용을 바탕으로 일정안과 견적을 준비합니다.
             </p>
             <Button as={Link} {...QUOTE_LINK} size="lg">

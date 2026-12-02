@@ -70,8 +70,8 @@ const SERVICES = [
 
 const INTRO = [
   '포상 여행과 임직원 연수, 해외 골프투어, 아프리카·남미 같은 특수 지역까지.',
-  '기획 상담부터 귀국 후 정산까지 전담 직원 한 명이 맡아 진행합니다.',
-  '담당자가 바뀌지 않으니, 처음 말씀하신 요청이 마지막 날까지 그대로 이어집니다.',
+  '기획 상담부터 귀국 후 정산까지 전담팀이 함께 맡아 진행합니다.',
+  '요청 사항은 팀 전체가 공유하니, 처음 말씀하신 내용이 마지막 날까지 그대로 이어집니다.',
 ]
 
 const steps = ['상담', '기획·제안', '확정·준비', '현지 진행', '정산·보고']
@@ -86,7 +86,7 @@ export function GroupTravel() {
         <SectionLabel>Group &amp; Incentive</SectionLabel>
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 tracking-tight">
           기업 인센티브·단체여행,
-          <br /> 한 명의 전담 직원이 처음부터 끝까지
+          <br /> 전담팀이 처음부터 끝까지
         </h2>
         <h3 className="font-eng font-medium text-amber-600 text-lg lg:text-xl mb-8">
           Dedicated Management for Corporate Incentive &amp; Group Travel.
@@ -95,7 +95,8 @@ export function GroupTravel() {
         <p className="text-gray-600 text-base lg:text-lg leading-[1.8]">
           {INTRO.map((sentence) => (
             // 폰에서는 한 문장이 두 줄로 접히므로 문장 사이를 살짝 띄워 경계를 보이게 한다.
-            <span key={sentence} className="block mb-2 last:mb-0 sm:mb-0">
+            // text-balance — 접힌 둘째 줄에 '진행합니다.' 한 단어만 남지 않게 두 줄 길이를 맞춘다.
+            <span key={sentence} className="block mb-2 last:mb-0 sm:mb-0 text-balance">
               {sentence}
             </span>
           ))}
@@ -117,7 +118,7 @@ export function GroupTravel() {
         <h3 className="text-xl font-bold text-gray-900 text-center mb-16">단체여행 1건이 진행되는 5단계</h3>
         <ProcessSteps steps={steps} tone="light" />
         <p className="mt-12 max-w-2xl mx-auto text-left sm:text-center text-gray-600 text-[15px] leading-relaxed">
-          현지 일정에는 전담 직원이 직접 동행(인솔)하거나, 국내에서 원격으로 지원합니다.
+          현지 일정에는 담당&nbsp;직원이 직접 <span className="whitespace-nowrap">동행(인솔)하거나,</span> 국내에서 원격으로 지원합니다.
           <br className="hidden sm:block" /> 일정과 인원에 맞춰 상담 때 함께 정합니다.
         </p>
       </Fade>
@@ -125,7 +126,7 @@ export function GroupTravel() {
       <Fade className="mt-24 text-center">
         <p className="text-gray-600 mb-6 text-sm sm:text-lg">
           인원과 목적만 알려 주시면,
-          <br className="sm:hidden" /> 전담 직원이 일정안과 견적을 준비합니다.
+          <br className="sm:hidden" /> 담당&nbsp;직원이 일정안과 견적을 준비합니다.
         </p>
         {/*
           '서비스 자세히 보기'는 상세 페이지(/group-travel/) 맨 위로 가는 홈의 유일한 링크다(배너 버튼은
