@@ -4,6 +4,7 @@ import { Section, Fade, FormLabel, Input, Textarea, Radio, Checkbox, Button, Car
 import { ContactInfoItem } from '../marketing/ContactInfoItem'
 import { PhoneIcon, AlertIcon, MailIcon, PinIcon } from '../icons.jsx'
 import { supabase } from '../../lib/supabase'
+import { trackLead } from '../../lib/analytics'
 import { cn } from '../../design/cn'
 
 // Single source of truth for each office address: keep display copy and the
@@ -366,6 +367,7 @@ export function Contact({ lang = 'ko' }) {
 
     form.reset()
     setStatus('success')
+    trackLead(payload.inquiry_type)
   }
 
   const sendAnother = () => {

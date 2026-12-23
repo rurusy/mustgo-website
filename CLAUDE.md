@@ -102,6 +102,10 @@ Two custom animations are wired up in `src/index.css` and triggered by JS:
 
 `Header.jsx` intercepts `#`-prefixed nav clicks and scrolls with an offset equal to the header's own `offsetHeight`, so anchored sections aren't hidden under the sticky header. Section IDs (`#about`, `#corporate`, `#group`, `#inbound`, `#contact`) must match what `Header` and the hero CTAs link to.
 
+### Analytics (Google tag)
+
+`src/lib/analytics.js` loads GA4 and, optionally, Google Ads conversion tracking from `main.jsx`, after the `load` event so it doesn't delay the first paint. The IDs (`VITE_GA_ID`, `VITE_GOOGLE_ADS_ID`, `VITE_GOOGLE_ADS_LEAD_LABEL`) are public and live in `.env.production`; with all three empty nothing loads. SPA page views come from GA4's enhanced-measurement history tracking — don't also send `page_view` by hand or every navigation counts twice. `Contact` fires `generate_lead` with the inquiry type only, never the name, phone or email. Sessions that start on `/admin` aren't tracked. Sections 1, 2, 5, 10 and 13 of `PrivacyPage` disclose the tag: change what it collects and the policy changes with it.
+
 ### Brand wordmark
 
 Always render the "Mustgo" name through `<BrandText />` — the M is `text-brand-green` and the g is `text-brand-blue`. Don't hardcode the styled spans inline.

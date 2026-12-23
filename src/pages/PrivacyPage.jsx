@@ -11,9 +11,11 @@ import { cn } from '../design/cn'
 //   - 국내 원화 결제: 페이앱((주)유디아이디) 결제 요청 링크 — 담당자가 고객 휴대폰으로 발송
 //   - 저장: Supabase(AWS 서울 리전, 국내) / 위탁: 페이앱(국내), Resend, PayPal
 //   - 국외이전: PayPal·Resend·Vercel·Cloudflare·Google (페이앱은 국내라 제외)
+//   - 방문 통계·광고 전환: Google 애널리틱스(GA4)·Google Ads 태그 (src/lib/analytics.js, 쿠키 사용)
 //
-// 시행일 2026-11-12(최초 2026-07-11), 보호책임자 대표 이종화, 문의 데이터 보유 최대 3년.
+// 시행일 2026-12-23(최초 2026-07-11), 보호책임자 대표 이종화, 문의 데이터 보유 최대 3년.
 // 2026-11-12: 토스페이먼츠 계약 해지 → 국내 결제대행사를 페이앱으로 교체.
+// 2026-12-23: Google 애널리틱스·Google Ads 전환 추적 도입 → 1·2·5·10·13항 갱신.
 // =============================================================================
 
 function H2({ children }) {
@@ -82,6 +84,7 @@ const KO_TRANSFER = [
   ['Vercel, Inc.', '미국', '접속 IP, 브라우저·기기 정보 등', '웹사이트 호스팅 및 콘텐츠 전송', '사이트 접속 시 전송', '서비스 정책에 따른 기간'],
   ['Cloudflare, Inc.', '미국', '접속 IP, 브라우저·기기 정보 등', 'CDN·보안·트래픽 처리', '사이트 접속 시 전송', '서비스 정책에 따른 기간'],
   ['Google LLC', '미국', '접속 IP, 브라우저·기기 정보 등', '지도(Google Maps)·글꼴(Google Fonts) 제공', '해당 요소 로드 시 전송', '서비스 정책에 따른 기간'],
+  ['Google LLC', '미국', '쿠키 식별자, 방문 페이지·유입 경로·이용 기록, 브라우저·기기 정보', '방문 통계 분석(Google 애널리틱스) 및 광고 효과 측정(Google Ads)', '사이트 접속 시 쿠키를 통해 전송', '최대 14개월 보관 후 삭제'],
 ]
 const EN_TRANSFER = [
   ['PayPal Holdings, Inc.', 'USA', 'Payer name/email, amount, currency, transaction identifiers', 'Payment processing and settlement (only when you pay online)', 'Transmitted over the network at payment', 'Per applicable law and PayPal policy'],
@@ -89,6 +92,7 @@ const EN_TRANSFER = [
   ['Vercel, Inc.', 'USA', 'Access IP, browser/device information, etc.', 'Website hosting and content delivery', 'Transmitted when the site is accessed', 'Per service policy'],
   ['Cloudflare, Inc.', 'USA', 'Access IP, browser/device information, etc.', 'CDN, security, and traffic handling', 'Transmitted when the site is accessed', 'Per service policy'],
   ['Google LLC', 'USA', 'Access IP, browser/device information, etc.', 'Maps (Google Maps) and fonts (Google Fonts)', 'Transmitted when those elements load', 'Per service policy'],
+  ['Google LLC', 'USA', 'Cookie identifiers, pages visited, referral source and usage records, browser/device information', 'Visit analytics (Google Analytics) and ad performance measurement (Google Ads)', 'Transmitted via cookies when the site is accessed', 'Deleted after at most 14 months'],
 ]
 
 export default function PrivacyPage() {
@@ -136,7 +140,7 @@ export default function PrivacyPage() {
             개인정보처리방침
           </h1>
           <p className="text-sm text-gray-400 mt-3">
-            시행일: 2026년 11월 12일 · (주)머스트고 (Mustgo Co., Ltd.) · 사업자등록번호 618-81-35992 ·
+            시행일: 2026년 12월 23일 · (주)머스트고 (Mustgo Co., Ltd.) · 사업자등록번호 618-81-35992 ·
             통신판매업 신고번호 2026-대구수성구-0781
           </p>
           <nav className="mt-4 text-sm text-brand-blue flex gap-4">
@@ -158,7 +162,7 @@ export default function PrivacyPage() {
               <li><strong>문의하기(상담 신청):</strong> 회사명, 담당자 성명, 직책(선택), 연락처, 이메일, 문의 내용, 수집·이용 동의 여부</li>
               <li><strong>국내 결제(결제 요청 링크):</strong> 결제자 휴대폰 번호, 결제자 성명(입력 시), 결제 금액, 상품(견적)명, 결제수단 구분, 승인번호 등 거래 식별정보</li>
               <li><strong>해외 온라인 결제(PayPal):</strong> 결제자 이름, 결제자 이메일, 결제 금액·통화, 결제수단 구분, 결제 식별정보(PayPal 주문·거래번호), 고객이 입력한 견적번호/메모</li>
-              <li><strong>자동 수집:</strong> 서비스 이용 과정에서 접속 IP, 브라우저·기기 정보, 접속 일시 등이 생성·수집될 수 있습니다.</li>
+              <li><strong>자동 수집:</strong> 서비스 이용 과정에서 접속 IP, 브라우저·기기 정보, 접속 일시, 쿠키를 통한 방문 페이지·유입 경로 등 이용 기록이 생성·수집될 수 있습니다.</li>
             </UL>
             <P>
               수집 방법: 사이트의 문의 폼 및 결제 화면을 통한 이용자의 직접 입력, 상담 과정에서 받은
@@ -173,6 +177,7 @@ export default function PrivacyPage() {
               <li>여행·출장 관련 서비스 계약의 체결·이행 및 결제·정산</li>
               <li>거래 확인, 고객 문의 대응, 분쟁 처리 및 기록 보존</li>
               <li>서비스 운영·보안, 부정 이용 방지</li>
+              <li>방문 통계 분석을 통한 서비스 개선 및 광고 효과 측정</li>
             </UL>
 
             <H2>3. 개인정보의 보유·이용 기간</H2>
@@ -197,7 +202,7 @@ export default function PrivacyPage() {
             <H2>5. 개인정보의 국외 이전</H2>
             <P>
               <strong>고객님의 문의·결제 정보는 국내(대한민국, AWS 서울 리전)에 저장됩니다.</strong>{' '}
-              다만 웹사이트 운영, 관리자 알림 이메일 발송, 그리고 (결제 이용 시) 결제 처리를 위해 아래
+              다만 웹사이트 운영, 방문 통계 분석, 관리자 알림 이메일 발송, 그리고 (결제 이용 시) 결제 처리를 위해 아래
               해외 서비스로 일부 정보가 이전됩니다. <strong>PayPal 결제는 온라인 결제를 진행하는 경우에만
               해당</strong>하며, 단순 문의 시에는 적용되지 않습니다.
             </P>
@@ -240,11 +245,22 @@ export default function PrivacyPage() {
 
             <H2>10. 쿠키 등 자동수집 장치</H2>
             <P>
-              회사는 이용자의 행태정보를 수집하는 자체 광고·분석 쿠키를 사용하지 않습니다. 다만
-              결제(페이앱·PayPal), 지도(Google Maps), 글꼴(Google Fonts) 등 제3자 서비스가 해당 기능
-              제공을 위해 쿠키를 설정할 수 있으며, 이용자는 브라우저 설정을 통해 쿠키 저장을 거부할
-              수 있습니다(일부 기능 이용이 제한될 수 있음).
+              회사는 방문 통계 분석과 광고 효과 측정을 위해 Google LLC의 Google 애널리틱스와 Google Ads
+              전환 추적 도구를 사용합니다. 이 도구는 쿠키를 이용해 방문 페이지, 유입 경로(검색·광고),
+              이용 시간, 브라우저·기기 정보 등 행태정보를 수집하며, 문의 폼에 입력한 성명·연락처·이메일
+              등 이용자를 직접 식별할 수 있는 정보는 전송하지 않습니다. 수집된 정보는 Google의 서버(미국)에
+              저장되며 최대 14개월 보관 후 삭제됩니다.
             </P>
+            <P>
+              이 밖에 결제(페이앱·PayPal), 지도(Google Maps), 글꼴(Google Fonts) 등 제3자 서비스가 해당
+              기능 제공을 위해 쿠키를 설정할 수 있습니다.
+            </P>
+            <P>이용자는 다음 방법으로 쿠키 저장 및 행태정보 수집을 거부할 수 있습니다(일부 기능 이용이 제한될 수 있음).</P>
+            <UL>
+              <li>브라우저 설정: Chrome [설정 → 개인정보 보호 및 보안 → 서드 파티 쿠키], Edge [설정 → 쿠키 및 사이트 권한], Safari [설정 → 개인정보 보호] 등에서 쿠키 저장 차단</li>
+              <li>Google 애널리틱스 차단 부가기능 설치: tools.google.com/dlpage/gaoptout</li>
+              <li>Google 맞춤 광고 해제: myadcenter.google.com</li>
+            </UL>
 
             <H2>11. 개인정보 보호책임자 및 문의처</H2>
             <UL>
@@ -264,12 +280,13 @@ export default function PrivacyPage() {
 
             <H2>13. 시행 및 변경</H2>
             <P>
-              본 개인정보처리방침은 2026년 11월 12일부터 적용됩니다. 법령·서비스 변경에 따라 내용이
+              본 개인정보처리방침은 2026년 12월 23일부터 적용됩니다. 법령·서비스 변경에 따라 내용이
               수정될 경우 사이트를 통해 변경 사항을 공지합니다.
             </P>
             <UL>
               <li>2026년 7월 11일: 최초 시행</li>
               <li>2026년 11월 12일: 국내 결제대행사 변경(토스페이먼츠 → 페이앱), 국내 결제 시 수집 항목 정비</li>
+              <li>2026년 12월 23일: 방문 통계·광고 효과 측정 도구(Google 애널리틱스·Google Ads) 도입에 따른 자동수집 항목·국외 이전·쿠키 안내 추가</li>
             </UL>
           </article>
 
@@ -290,7 +307,7 @@ export default function PrivacyPage() {
               <li><strong>Inquiry form:</strong> company name, contact person's name, title (optional), phone, email, message, and consent status.</li>
               <li><strong>Domestic payment (payment-request link):</strong> payer's mobile number, payer name (if entered), amount, product (quote) name, payment method type, and transaction identifiers such as the approval number.</li>
               <li><strong>International online payment (PayPal):</strong> payer name, payer email, amount and currency, payment method type, payment identifiers (PayPal order/transaction ID), and any quote number/memo you enter.</li>
-              <li><strong>Automatically collected:</strong> access IP, browser/device information, and access time may be generated while using the Site.</li>
+              <li><strong>Automatically collected:</strong> access IP, browser/device information, access time, and usage records such as pages visited and referral source (via cookies) may be generated while using the Site.</li>
             </UL>
             <P>
               How: direct entry via the Site's inquiry form and payment screen, entry by the Company
@@ -305,6 +322,7 @@ export default function PrivacyPage() {
               <li>Forming and performing travel/business-trip service contracts, and processing payment/settlement.</li>
               <li>Transaction verification, customer support, dispute handling, and record keeping.</li>
               <li>Service operation and security, and prevention of misuse.</li>
+              <li>Improving the Site through visit analytics, and measuring advertising performance.</li>
             </UL>
 
             <H2>3. Retention &amp; use period</H2>
@@ -330,7 +348,7 @@ export default function PrivacyPage() {
             <P>
               <strong>Your inquiry and payment data is stored in Korea (AWS Seoul region).</strong>{' '}
               Some information is transferred to the overseas services below only to operate the
-              website, send admin notification emails, and (if you pay) process payment.{' '}
+              website, analyze visits, send admin notification emails, and (if you pay) process payment.{' '}
               <strong>PayPal applies only when you make an online payment</strong>, not for simple
               inquiries.
             </P>
@@ -373,11 +391,23 @@ export default function PrivacyPage() {
 
             <H2>10. Cookies &amp; automatic collection</H2>
             <P>
-              We do not use our own advertising/analytics cookies to collect behavioral data. However,
-              third-party services — payment (PayApp, PayPal), maps (Google Maps), fonts (Google Fonts) — may
-              set cookies to provide their features. You can refuse cookies via your browser settings
-              (some features may be limited).
+              We use Google Analytics and Google Ads conversion tracking, provided by Google LLC, to
+              analyze visits and measure advertising performance. These tools use cookies to collect
+              behavioral information such as pages visited, referral source (search or ads), time spent,
+              and browser/device information. They do not receive the name, phone number, email or other
+              information you enter in the inquiry form that could identify you directly. The data is
+              stored on Google's servers (USA) and deleted after at most 14 months.
             </P>
+            <P>
+              In addition, third-party services — payment (PayApp, PayPal), maps (Google Maps), fonts
+              (Google Fonts) — may set cookies to provide their features.
+            </P>
+            <P>You can refuse cookies and behavioral data collection as follows (some features may be limited):</P>
+            <UL>
+              <li>Browser settings: block cookies in your browser's privacy settings (Chrome, Edge, Safari, etc.).</li>
+              <li>Install the Google Analytics opt-out add-on: tools.google.com/dlpage/gaoptout</li>
+              <li>Turn off personalized Google ads: myadcenter.google.com</li>
+            </UL>
 
             <H2>11. Privacy Officer &amp; contact</H2>
             <UL>
@@ -397,12 +427,13 @@ export default function PrivacyPage() {
 
             <H2>13. Effective date &amp; changes</H2>
             <P>
-              This Privacy Policy takes effect on November 12, 2026. If the content changes due to law
+              This Privacy Policy takes effect on December 23, 2026. If the content changes due to law
               or service updates, we will announce the changes through the Site.
             </P>
             <UL>
               <li>July 11, 2026: first effective.</li>
               <li>November 12, 2026: domestic payment processor changed (Toss Payments → PayApp); items collected for domestic payment updated.</li>
+              <li>December 23, 2026: Google Analytics and Google Ads conversion tracking introduced; automatic collection, overseas transfer and cookie sections updated.</li>
             </UL>
           </article>
         </div>

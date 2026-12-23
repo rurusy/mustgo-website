@@ -2,7 +2,10 @@ import { StrictMode, useEffect, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { initAnalytics } from './lib/analytics'
 import './index.css'
+
+initAnalytics()
 
 const container = document.getElementById('root')
 
